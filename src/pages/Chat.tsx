@@ -32,6 +32,7 @@ interface Contact {
 interface Message {
   id: string;
   contact_id: string;
+  user_id: string;
   text: string;
   sender: 'in' | 'out';
   created_at: string;

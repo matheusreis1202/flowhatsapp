@@ -2,15 +2,12 @@ import { useState, useEffect } from 'react';
 import { 
   Shield, 
   Lock, 
-  Eye, 
-  EyeOff, 
   Copy, 
   Check, 
   Database, 
   Terminal, 
   FileText,
-  AlertTriangle,
-  RefreshCw
+  AlertTriangle
 } from 'lucide-react';
 import './Security.css';
 
