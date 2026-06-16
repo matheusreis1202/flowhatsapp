@@ -1,0 +1,224 @@
+/* =============================================
+   Connections Page
+   ============================================= */
+
+.conn-page {
+  padding: 2rem 2.5rem;
+  overflow-y: auto;
+  height: 100%;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.conn-header {
+  margin-bottom: 2rem;
+}
+
+.conn-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.conn-header p {
+  color: var(--gray-500);
+  font-size: 0.9375rem;
+  margin-top: 0.25rem;
+}
+
+/* ── Grid Layout ── */
+.conn-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 1100px;
+}
+
+@media (min-width: 900px) {
+  .conn-grid {
+    grid-template-columns: 5fr 3fr;
+  }
+}
+
+/* ── Status Card ── */
+.conn-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.conn-status-left h2 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.conn-status-left p {
+  font-size: 0.8125rem;
+  color: var(--gray-500);
+  margin-top: 0.125rem;
+}
+
+/* ── Status Badge ── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all var(--transition-base);
+}
+
+.status-badge.disconnected {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.status-badge.connected {
+  background: var(--green-50);
+  color: var(--green-700);
+  border: 1px solid var(--green-200);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-badge.connected .status-dot {
+  animation: pulse 2s infinite;
+}
+
+/* ── Form Actions ── */
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ── Webhook Card ── */
+.webhook-card {
+  background: linear-gradient(135deg, var(--green-50) 0%, #ecfdf5 100%);
+  border: 1px solid var(--green-200);
+}
+
+.webhook-card h2 {
+  color: var(--green-800);
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.webhook-card .webhook-desc {
+  color: var(--green-700);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+  opacity: 0.8;
+}
+
+.webhook-url-box {
+  background: white;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--green-200);
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 0.8125rem;
+  color: var(--green-800);
+  word-break: break-all;
+  line-height: 1.5;
+  cursor: text;
+  user-select: all;
+}
+
+.webhook-url-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green-700);
+  margin-bottom: 0.375rem;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.webhook-ready {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.625rem 0.875rem;
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--green-200);
+  font-size: 0.8125rem;
+  color: var(--green-700);
+  font-weight: 500;
+}
+
+.webhook-ready svg {
+  color: var(--green-500);
+  flex-shrink: 0;
+}
+
+/* ── Info Cards Row ── */
+.conn-info-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.info-card {
+  padding: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.info-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-card-icon.green {
+  background: var(--green-50);
+  color: var(--green-600);
+}
+
+.info-card-icon.blue {
+  background: #eff6ff;
+  color: var(--color-info);
+}
+
+.info-card-icon.amber {
+  background: #fffbeb;
+  color: var(--color-warning);
+}
+
+.info-card h4 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.info-card p {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  line-height: 1.5;
+}

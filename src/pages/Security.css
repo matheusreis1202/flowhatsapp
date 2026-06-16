@@ -1,0 +1,324 @@
+/* =============================================
+   FLOW — Security Page Styles
+   ============================================= */
+
+.security-page {
+  animation: fadeIn 0.4s ease-out;
+  padding: var(--space-6);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.security-header {
+  margin-bottom: var(--space-8);
+}
+
+.header-title-area {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.header-icon {
+  width: 42px;
+  height: 42px;
+  color: var(--green-600);
+  background: var(--green-50);
+  padding: 8px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--green-200);
+}
+
+.security-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.security-header p {
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  margin-top: 0.25rem;
+}
+
+/* ── Grid Layout ── */
+.security-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+@media (max-width: 1024px) {
+  .security-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.security-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ── Security Card ── */
+.security-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.security-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-header-icon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.card-header-icon h2 {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.text-green { color: var(--green-600); }
+.text-blue { color: var(--color-info); }
+.text-amber { color: var(--color-warning); }
+.text-gray { color: var(--gray-600); }
+
+.card-desc {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin-bottom: var(--space-5);
+}
+
+/* ── Settings Switch/Toggle ── */
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: var(--space-4);
+}
+
+.setting-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.setting-desc {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+/* Toggle Switch Widget */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--gray-200);
+  transition: .3s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+input:checked + .slider {
+  background-color: var(--green-600);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--green-600);
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* Warning Box */
+.warning-box {
+  display: flex;
+  gap: var(--space-3);
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  font-size: 0.8125rem;
+  color: #b45309;
+  line-height: 1.5;
+}
+
+.warning-icon {
+  color: #d97706;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Code Blocks ── */
+.code-container {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--gray-800);
+  margin-top: var(--space-4);
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e293b;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid #334155;
+  color: var(--gray-300);
+  font-size: 0.75rem;
+  font-family: monospace;
+}
+
+.btn-copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--gray-300);
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  font-size: 0.6875rem;
+  transition: all var(--transition-fast);
+}
+
+.btn-copy:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.text-green-flat {
+  color: #34d399 !important;
+}
+
+.code-block {
+  background-color: #0f172a;
+  padding: var(--space-4);
+  margin: 0;
+  overflow-x: auto;
+  max-height: 250px;
+  font-family: 'Fira Code', 'Courier New', Courier, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.code-ts {
+  max-height: 380px;
+}
+
+/* ── Audit Logs ── */
+.audit-logs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.log-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3);
+  background-color: var(--gray-50);
+  border-left: 3px solid var(--gray-400);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: 0.8125rem;
+  transition: background var(--transition-fast);
+}
+
+.log-item:hover {
+  background-color: var(--gray-100);
+}
+
+.log-item.warning {
+  border-left-color: var(--color-danger);
+  background-color: #fff5f5;
+}
+
+.log-item.warning:hover {
+  background-color: #ffe8e8;
+}
+
+.log-time {
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+  font-weight: 500;
+}
+
+.log-action {
+  font-weight: 500;
+  color: var(--gray-800);
+}
+
+.log-ip {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
