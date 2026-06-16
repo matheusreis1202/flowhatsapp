@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MessageSquare, Shield, Zap, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { isSupabaseConfigured } from '../lib/supabase';
 import './Login.css';
 
 export default function Login() {
@@ -73,6 +74,24 @@ export default function Login() {
             <h1>Bem-vindo de volta</h1>
             <p>Acesse sua conta para gerenciar atendimentos</p>
           </div>
+
+          {!isSupabaseConfigured && (
+            <div className="login-warning-box">
+              <h3 style={{ color: '#b45309', fontWeight: 600, fontSize: '0.875rem', margin: '0 0 0.5rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <Shield size={16} /> Configuração Pendente
+              </h3>
+              <p style={{ margin: '0 0 0.75rem 0', color: '#78350f' }}>
+                As variáveis de ambiente <strong>VITE_SUPABASE_URL</strong> e <strong>VITE_SUPABASE_ANON_KEY</strong> não foram configuradas no Vercel.
+              </p>
+              <strong style={{ color: '#451a03', display: 'block', marginBottom: '0.25rem', fontSize: '0.8125rem' }}>Como resolver na Vercel:</strong>
+              <ol style={{ margin: 0, paddingLeft: '1.25rem', color: '#78350f' }}>
+                <li>Acesse o painel do seu projeto no site da Vercel.</li>
+                <li>Vá na aba <strong>Settings</strong> e depois em <strong>Environment Variables</strong>.</li>
+                <li>Adicione <code>VITE_SUPABASE_URL</code> e <code>VITE_SUPABASE_ANON_KEY</code>.</li>
+                <li>Vá na aba <strong>Deployments</strong>, clique no deploy mais recente e selecione <strong>Redeploy</strong> (ou faça um push no GitHub).</li>
+              </ol>
+            </div>
+          )}
 
           {error && (
             <div className="login-error animate-fade-in">
